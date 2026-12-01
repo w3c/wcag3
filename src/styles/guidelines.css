@@ -66,9 +66,27 @@ a.internalDFN[title]:hover, .internalDFN[title]:active, a.internalDFN[title]:foc
 	font-size: 100%;
 }
 .requirement .requirement-type {
-	font-size: 90%;
-	color: var(--diminished-text);
-	font-weight: 700;
+background: #d0e1f1;
+    color: #091832;
+    font-weight: 700;
+    font-size: 11px;
+    font-size: 0.6125rem;
+    line-height: 1.4;
+    vertical-align: middle;
+    margin-left: 1em;
+    padding: 4px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.requirement .requirement-type.must {
+	background: #005a9c;
+	color: #fafafa;
+}
+
+.requirement .requirement-type.should {
+	background: #cbe0fb;
 }
 
 .requirement hgroup {
@@ -81,10 +99,6 @@ a.internalDFN[title]:hover, .internalDFN[title]:active, a.internalDFN[title]:foc
 
 .requirement hgroup > * {
 	margin: 0;
-}
-
-.requirement hgroup .requirement-type {
-	order: -1;
 }
 
 .requirement hgroup h5 {
@@ -264,8 +278,4 @@ svg:not(:root) {
 	content: "§";
 	text-decoration: none;
 	color: inherit;
-}
-
-:is(.guideline) :is(.requirement) a.self-link {
-	inset-block-start: 3rem;
 }
