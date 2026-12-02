@@ -1,7 +1,7 @@
 ---
 title: Current location in hierarchical navigation
 provisions:
-  - current-location-in-hierarchical-navigation.md
+  - current-location-in-hierarchical-navigation
 ---
 
 The user's current location within a hierarchy of pages or content in the product is identified visually and programmatically, so that users can understand where they are within the hierarchy.
