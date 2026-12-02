@@ -5,19 +5,27 @@ status: developing
 
 [Title, role, or organization] asserts that:
 
-* We have reviewed conventions for presenting current location within the :term[conformance scope].
-* The presentation of current location within the :term[conformance scope] uses appropriate visually and programmatically patterns.
+* We have reviewed whether the user's current location should be communicated.
+* Where the user's current location is communicated:
+  * We have considered and applied relevant conventions.
+  * Where established conventions are not applicable or appropriate, we have adopted alternative strategies, documented the rationale for their use, and verified their effectiveness.
+  * The chosen approach provides both visual and programmatic presentation of the user's current location.
+
 
 :::note
-It is often helpful for users to understand where within a digital product they are. There are many ways to achieve this, for example, a breadcrumb. Ideally this is consistently presented throughout the conformance scope but for some pages/views it may make less sense to include. For example, including a breadcrumb trail on the homepage or on pages that sit outside the hierarchy, for example a shopping cart.
+Users may benefit from understanding where they are within a digital product. The appropriate way to communicate location depends on the product's structure and context. For example, a breadcrumb may be appropriate for content organized hierarchically, but may not be appropriate on a homepage or in a shopping cart that does not have a meaningful hierarchical relationship to other locations.
+:::
+
+:::note
+This assertion addresses the broader review of how the user’s current location is communicated throughout the product. It complements the Current location in hierarchical navigation supplemental requirement, which establishes a specific expectation for locations within hierarchical navigation structures. The assertion does not replace or override that requirement.
 :::
 
 ::assertion-required
 
-* title, role, or organization making the assertion (if different from the conformance claim)
-* date of assertion (if different from the date of the conformance claim)
+* Title, role, or organization making the assertion (if different from the conformance claim)
+* Date of assertion (if different from the date of the conformance claim)
 
 ::assertion-recommended
 
-* design log capturing decision to use specific approaches to current location patterns used within the conformance scope
-* if a non-conventional design pattern is used, usability testing results that demonstrate the utility of the design approach taken
+* Design documentation or a design log capturing decisions about whether and how the user’s current location is communicated throughout the product, including the conventions or alternative strategies adopted.
+* Where a non-conventional design pattern is used, usability testing results demonstrating the utility of the design approach taken
