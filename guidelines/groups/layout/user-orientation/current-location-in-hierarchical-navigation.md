@@ -9,7 +9,8 @@ The user's current location within a hierarchical navigation structure is identi
 a page or view has a defined position within a hierarchy of pages or content in the product.
 :::
 
-:::example Examples:
+:::example 
+Examples:
 * A breadcrumb identifies the current page within a hierarchy.
 * A hierarchical navigation menu identifies the current location within the hierarchy.
 * A navigation tree identifies the current page or section within its parent-child structure.
