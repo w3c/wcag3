@@ -1,6 +1,7 @@
 ---
 children:
   - page-view-title-available
+  - current-location-in-hierarchical-navigation
   - location-within-product-review
   - all-steps-listed
   - current-step-indicated
