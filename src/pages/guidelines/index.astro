@@ -137,10 +137,9 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<li><b>Normative:</b> Rules you MUST follow to meet the guidelines.</li>
 					<li><b>Informative:</b> Information that helps you understand or apply those rules &mdash; this is also called <a>non-normative</a>.</li>
 				</ul>
-			<p>WCAG 3 uses three kinds of provisions:</p>
+			<p>WCAG 3 uses two kinds of provisions: requirements and assertions</p>
 			<ul>
-				<li><b>Core requirements:</b> The main things you MUST do.</li>
-				<li><b>Supplemental requirements:</b> Additional things that you can do to make things more accessible.</li>
+				<li><b>Requirements:</b> include requirements that MUST be met for conformance and requirements that SHOULD be met to improve accessibility.</li>
 				<li><b>Assertions:</b> Statements saying that you have done something to improve the accessibility of your content or product.</li>
 			</ul>
 			<p>In addition, WCAG 3 provides recommended practices. Recommended practices provide important guidance that often save time and improve accessibility. They might not always apply in every situation. Recommended practices are not necessary to conform to WCAG 3.</p>
@@ -149,7 +148,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 
 			<p>When evaluating accessibility, WCAG 3 applies to a clearly defined part of your content — such as specific <a>pages</a>/<a>views</a>, or <a>processes</a> — so you can scope your claim to exactly what was tested.</p>
 
-			<p>Each core requirement, supplemental requirement, and assertion is linked to different functional limitations. These cover a broad range of disabilities and help explain who benefits from the work to meet them.</p>
+			<p>Each requirement and assertion is linked to different functional limitations. These cover a broad range of disabilities and help explain who benefits from the work to meet them.</p>
 			</details>
 
 			<p>This section defines the requirements for conformance to WCAG 3 and explains how to make an optional conformance claim. It also explains what it means to be <a>accessibility supported</a>, since only accessibility supported ways of using technologies can be relied on for conformance.</p>
@@ -174,9 +173,15 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 
 				<h4>Types of provisions</h4>
 
-				<p>WCAG 3 consists of three types of provisions.</p>
+				<p>WCAG 3 consists of two types of provisions: requirements and assertions.</p>
 
-				<p><b>Core requirements</b> &mdash; requirements that MUST be met to conform. These include requirements that ensure:</p>
+				<h5>Requirements</h5>
+
+				<p>Requirements set out testable criteria that when met demonstrate that content meets the related guideline.</p>
+
+				<p>Requirements are labelled with one of two keywords: MUST or SHOULD.</p>
+
+				<p><b>Requirements labelled with MUST</b> &mdash; necessary for conformance. These include requirements that ensure:</p>
 				<ul>
 					<li>content is detectable by user agents and assistive technologies (AT),</li>
 					<li>content can be conveyed to multiple senses and can be operated by multiple input methods,</li>
@@ -184,14 +189,16 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<li>necessary support is available, such as captions, text alternatives, and expanded forms of abbreviations.</li>
 				</ul>
 
-				<p><b>Supplemental requirements</b> &mdash; requirements that build on the core set, not required for conformance. These include:</p>
+				<p><b>Requirements labelled with SHOULD</b> &mdash; not necessary for conformance. These include:</p>
 				<ul>
-					<li>requirements that improve the accessibility of content beyond core requirements,</li>
-					<li>a stricter form of a comparable core requirement, and</li>
+					<li>requirements that improve the accessibility of content beyond requirements labelled with MUST,</li>
+					<li>a stricter form of a comparable requirement labelled with MUST, and</li>
 					<li>requirements that are disproportionately burdensome to implement.</li>
 				</ul>
 
-				<p><b>Assertions</b> &mdash; documented statements that can be made about specific accessibility practices an organization follows to improve the accessibility of the content or product.</p>
+				<h5>Assertions</h5>
+
+				<p>Assertions are documented statements that can be made about specific practices an organization follows to improve the accessibility of the content or product.</p>
 
 				<h4>Recommended Practices</h4>
 
@@ -208,7 +215,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<p>This update to WCAG 3 moves the concept of leveling from conformance to reporting. To keep this clear, we refer to "reporting tiers" to distinguish them from previous "conformance levels". Approaches to reporting progress towards conformance and achievements beyond conformance are explored in Section 4.</p>
 				</div>
 
-				<p>For a specified <a>conformance scope</a> to conform to WCAG 3, all core requirements MUST be satisfied.</p>
+				<p>For a specified <a>conformance scope</a> to conform to WCAG 3, all requirements labelled with the key word MUST, are required to be satisfied.</p>
 
 				<h4>Accessibility supported</h4>
 
@@ -228,7 +235,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				</ol>
 
 				<div class="ednote">
-					<p>While the AG Working Group will strive to ensure that requirements have as broad support as possible, it might not be possible for every requirement to be met on every combination of UA and AT. The working group will only include core requirements in WCAG 3 if they include at least one method that works with the default web accessibility support set at the time of publication.</p>
+					<p>While the AG Working Group will strive to ensure that requirements have as broad support as possible, it might not be possible for every requirement to be met on every combination of UA and AT. The working group will only include requirements labelled MUST in WCAG 3 if they include at least one method that works with the default web accessibility support set at the time of publication.</p>
 				</div>
 
 				<p>The accessibility support set MUST be included in conformance claims. If working in a closed environment, with non-web technologies, or in a region that relies on UA and AT outside the AGWG default accessibility support set defined in WCAG 3, we also RECOMMEND including the accessibility support set in public accessibility statements. For example, if when claiming conformance for a SSTM that uses a non-standard way to provide text to speech, then the accessibility support set used SHOULD be included in the conformance claim and we recommend including it in public statements about the SSTM accessibility.</p>
@@ -267,13 +274,13 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				<div class="ednote">
 					<p>The AG Working Group continues to discuss ways to show progress and is exploring tiers. An <a href="https://www.w3.org/TR/wcag-3.0-explainer/#alternative-approach-scoring">alternative proposal</a> explores using scoring to show progress toward conformance and then awards of Bronze, Silver and Gold after conformance. We invite public comment on which of these approaches shows the most promise or if a different approach is needed.</p>
 				</div>
-				<p>Core requirements and assertions will be tagged by type. These types do not affect conformance but rather allow for reporting on tiers that lead up to and then beyond conformance.</p>
+				<p>Requirements and assertions will be tagged by type. These types do not affect conformance but rather allow for reporting on tiers that lead up to and then beyond conformance.</p>
 				<div class="ednote">
 					<p>The severity of a failure is determined based on the specific circumstances of the failure along with the nature of the requirement itself. The same requirement might therefore result in failures with different severity. Factors that may affect severity include, but are not limited to, the role of the affected element within a page or process, the number of instances, the context, and the nature and importance of the content. Tags are assigned based on the maximum potential severity of the failure.</p>
 					<p>The AG Working Group is exploring including additional details on reporting using modified severity based on how and where a failure occurs. For example, the impact of missing alternative text is more severe when the image is acting as an interactive element than it is when it is on a static image that is outside the purpose of the page.</p>
 				</div>
-				<h4>Core requirement tags</h4>
-				<p>All core requirements MUST be met to conform to WCAG 3.</p>
+				<h4>Requirement tags</h4>
+				<p>Reporting tags are only applied to requirements labelled MUST.</p>
 				<ul>
 					<li><b>Physical Harm</b> &mdash; not meeting the requirement can cause someone with a disability immediate physical harm.</li>
 					<li><b>Risk</b> &mdash; not meeting the requirement unreasonably increases financial, medical, legal, privacy, or security risk for someone with a disability.</li>
@@ -283,11 +290,6 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				<div class="ednote">
 					<p>The AGWG will consider one or more definitions for harm, and types of harm.</p>
 				</div>
-				<h4>Supplemental requirements</h4>
-				<p>Supplemental requirements are not required to conform but are used to show additional achievements in accessibility and allow comparison between products.</p>
-				<ul>
-					<li><b>Supplemental requirements</b> &mdash; meeting the requirements improves the user experience for someone with a disability. Not meeting the requirements may make the user experience more tedious, potentially leading to more significant difficulties due to the cumulative nature of many smaller issues.</li>
-				</ul>
 				<h4>Assertion tags</h4>
 				<p>Assertions are not required to conform but are used to show procedural commitments to accessibility and improve comparison between products.</p>
 				<div class="ednote">
@@ -317,15 +319,15 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 						</tr>
 						<tr>
 							<td>3 &mdash; Conformance</td>
-							<td>&hellip;plus friction requirements (all core requirements are met)</td>
+							<td>&hellip;plus friction requirements (all requirements labelled MUST are met)</td>
 						</tr>
 						<tr>
 							<td>4 &mdash; Bronze</td>
-							<td>&hellip;plus [TBD number of] supplemental requirements and assertions about content</td>
+							<td>&hellip;plus [TBD number of] requirements labelled SHOULD and assertions about content</td>
 						</tr>
 						<tr>
 							<td>5 &mdash; Silver</td>
-							<td>&hellip;plus [TBD greater number of] supplemental requirements and assertions about content</td>
+							<td>&hellip;plus [TBD greater number of] requirements labelled SHOULD and assertions about content</td>
 						</tr>
 						<tr>
 							<td>6 &mdash; Gold</td>
@@ -333,7 +335,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 						</tr>
 					</tbody>
 				</table>
-				<p class="ednote">As a standard, WCAG declares conformance when the core requirements are met. Policymakers have more flexibility in requiring additional tiers in certain situations in order to comply with regulation. Additional information and suggestions on how best to use progress toward conformance will be available in informative documents on testing and reporting as well as recommendations to regulators.</p>
+				<p class="ednote">As a standard, WCAG declares conformance when the requirements labelled MUST are met. Policymakers have more flexibility in requiring additional tiers in certain situations in order to comply with regulation. Additional information and suggestions on how best to use progress toward conformance will be available in informative documents on testing and reporting as well as recommendations to regulators.</p>
 			</section>
 			<section id="function-performance-statements">
 				<h3>Functional performance statements (expanded)</h3>
