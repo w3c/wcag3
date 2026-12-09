@@ -4,11 +4,11 @@
  * e.g. ACT Rules, Recommended Practices, Methods
  */
 
-import { getCollection } from "astro:content";
 import capitalize from "lodash/capitalize";
 
 import {
   detectTechnology,
+  getSortedRelatedCollection,
   informativeRelatedTypes,
   technologies,
   type InformativeRelatedCollection,
@@ -22,11 +22,7 @@ interface Props {
 
 const { collectionName } = Astro.props;
 
-const collection = (await getCollection(collectionName)).sort((a, b) => {
-  if (a.data.title < b.data.title) return -1;
-  if (a.data.title > b.data.title) return 1;
-  return 0;
-});
+const collection = await getSortedRelatedCollection(collectionName);
 const relatedInformativeType = informativeRelatedTypes[collectionName];
 ---
 
