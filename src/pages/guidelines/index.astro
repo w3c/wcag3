@@ -210,7 +210,8 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<p>This update to WCAG 3 moves the concept of leveling from conformance to reporting. To keep this clear, we refer to "reporting tiers" to distinguish them from previous "conformance levels". Approaches to reporting progress towards conformance and achievements beyond conformance are explored in Section 4.</p>
 				</div>
 
-				<p>For a specified <a>conformance scope</a> to conform to WCAG 3, all core requirements MUST be satisfied.</p>
+				<p>For <a href="dfn-content">content</a> to conform to WCAG 3, all core requirements MUST be satisfied.</p>
+				<p>There are other provisions included in WCAG 3, but it is the "core requirements" that must be met to conform. The tags for core requirments and the other provisions can be (optionally) used in <a href="progress-towards-and-beyond-conformance">Reporting</a>.</p>
 
 				<h4>Accessibility supported</h4>
 
@@ -263,7 +264,8 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 			<div class="ednote">
 				<p>In parallel with WCAG 3, the working group will be writing informative guidance on testing and reporting. Part of this documentation is “Progress towards and beyond conformance.” This section uses tags for requirements and assertions to break the provisions into reporting tiers which can be used as steps towards conformance and then beyond conformance. Progress could also be reported as counts or percentages between each tier based on the tags. In separate documents, AG will suggest ways in which policymakers could use these tiers in regulation to encourage conformance and accessibility beyond conformance. We will also recommend ways organizations could use the tiers when comparing and purchasing products. For example, assertions included in tiers beyond conformance could be completed in order to claim a Silver achievement in WCAG. The working group might recommend regulators require organizations of a certain size complete the Silver tier in order to comply with accessibility regulation.</p>
 			</div>
-			<p>Products or other defined conformance scopes may not fully conform to all requirements for conformance or may exceed conformance requirements. This section presents reporting tiers, not conformance tiers. The third reporting tier equates with conformance to WCAG 3.</p>
+			<p>Products or other scopes of content may not fully conform to all requirements for conformance or may exceed conformance requirements. This section presents <strong>reporting tiers</strong>, not conformance. Tiers can be used to track and show progress or additional granularity for what the content acheives. The second reporting tier aligns with conformance to WCAG 3.</p>
+
 			<section id="reporting-tiers">
 				<h3>Reporting tiers</h3>
 				<div class="ednote">
@@ -275,7 +277,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<p>The AG Working Group is exploring including additional details on reporting using modified severity based on how and where a failure occurs. For example, the impact of missing alternative text is more severe when the image is acting as an interactive element than it is when it is on a static image that is outside the purpose of the page.</p>
 				</div>
 				<h4>Core requirement tags</h4>
-				<p>All core requirements MUST be met to conform to WCAG 3.</p>
+				<p>Each core requirement is categorised with one of the following tags. These tags are used to create the reporting teirs.</p>
 				<ul>
 					<li><b>Physical Harm</b> &mdash; not meeting the requirement can cause someone with a disability immediate physical harm.</li>
 					<li><b>Risk</b> &mdash; not meeting the requirement unreasonably increases financial, medical, legal, privacy, or security risk for someone with a disability.</li>
@@ -284,11 +286,11 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				<div class="ednote">
 					<p>The AGWG will consider one or more definitions for harm, and types of harm.</p>
 				</div>
+
 				<h4>Supplemental requirements</h4>
-				<p>Supplemental requirements are not required to conform but are used to show additional achievements in accessibility and allow comparison between products.</p>
-				<ul>
-					<li><b>Supplemental requirements</b> &mdash; meeting the requirements improves the user experience for someone with a disability. Not meeting the requirements may make the user experience more tedious, potentially leading to more significant difficulties due to the cumulative nature of many smaller issues.</li>
-				</ul>
+
+				<p>Supplemental requirements are used to show additional achievements in accessibility and allow comparison between products. Meeting the requirements improves the user experience for someone with a disability.</p>
+
 				<p>There are two categories of supplemental requirement:</p>
 				<ul>
 					<li><b>Friction</b> &mdash; Meeting these requirements improves the experience for people with disabilities. Not meeting them may make tasks more difficult or time-consuming, especially when multiple small barriers add up.</li>
@@ -296,14 +298,12 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				</ul>
 
 				<h4>Assertion tags</h4>
-				<p>Assertions are not required to conform but are used to show procedural commitments to accessibility and improve comparison between products.</p>
-				<div class="ednote">
-					<p>The AGWG has not yet decided whether assertions can be required for conformance.</p>
-				</div>
+				<p>Assertions are used to show procedural commitments to accessibility and improve comparison between products.</p>
 				<ul>
 					<li><b>Content</b> &mdash; these assertions focus on the content and include processes that determine whether the content is accessible. For example, plain language reviews, usability testing, AT testing, or style guides.</li>
 					<li><b>Organization</b> &mdash; these assertions focus on the organization and include processes that help organizations create accessible content such as training staff in accessibility or providing public accessibility statements.</li>
 				</ul>
+
 				<h4>Tiers of reporting</h4>
 				<p>The following table identifies the WCAG 3 reporting tiers. Each tier is cumulative, building on and including all requirements from the tiers before it.</p>
 				<table>
@@ -315,7 +315,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					</thead>
 					<tbody>
 						<tr>
-							<td>1 &mdash; Avoid physical harm</td>
+							<td>1 &mdash; Avoid harm</td>
 							<td>Risk and physical harm requirements are met</td>
 						</tr>
 						<tr>
