@@ -1,6 +1,6 @@
 ---
 status: developing
-type: core
+type: foundational
 ---
 
 A mechanism is available for users to increase the target size of interactive elements to a height and width of at least 400% of the default body text height without loss of content or functionality.
