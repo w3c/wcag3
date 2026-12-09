@@ -210,10 +210,10 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
 
         <h3>Requirements and Methods</h3>
         <p>Each Guideline contains multiple Requirements:</p>
-        <ul><li>Core Requirements will be required to meet conformance.  This set of requirements will cover a similar, but not identical, set of needs as WCAG 2.2 Level AA. </li>
-            <li>Supplemental Requirements will not be required to meet conformance, but testers or policymakers will be able to select 
-                which supplemental requirements to meet.</li>
-        </li></ul>
+        <ul>
+            <li>Core Requirements will be required to meet conformance.  This set of requirements will cover a similar, but not identical, set of needs as WCAG 2.2 Level AA. </li>
+            <li>Supplemental Requirements will not be required to meet conformance, but testers or policymakers will be able to select which supplemental requirements to meet.</li>
+        </ul>
          <p>Requirements reduce or eliminate barriers that people with disabilities experience. Requirements are designed for use 
             by developers, testers, and other technical specialists.</p>
         <p>Requirements are normative.</p>
@@ -440,18 +440,15 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
         <ul>
             <li>Address a situation where a user with a disability will be disproportionately disadvantaged (as compared to a user without a disability);</li>
             <li>Be testable through an automated process or by a manual process conducted by an individual evaluator, and any tools required to test it must be available prior to Candidate Recommendation stage;</li>
-            <li>Provide consistent results from different testers. This can be assessed through inherent logic or proven through examples, and the testers should be experienced with the provision.</li>
+            <li>Provide consistent results from different testers. This can be assessed through automatability, examples, or broad agreement from experienced testers.</li>
             <li>Describe the specific condition(s) to meet the requirement, but not be specific about the solution.</li>
             <li>Be categorized as Physical Harm, Risk, or Barrier.</li>
             <li>Be applicable to content across all digital interfaces.
                 <ul>
-                    <li>Preconditions or exceptions can be used to make the requirement more applicable. Using the “applies when” and “except when” clauses can be used to narrow the scope (e.g. "Applies when the content uses a markup language").</li>
+                    <li>Preconditions or exceptions can be used to narrow the scope of requirement to only the content that includes the issue. Using the “applies when” and “except when” clauses can be used to narrow the scope (e.g. "Applies to video content", or "Except when it is essential").</li>
                 </ul>
             </li>
-            <li>Be applicable across all scales of organization that author digital interfaces, from individuals to global corporations. (Pre-conditions and exceptions cannot reference organization type, so do not directly help.)
-                <ul>
-                </ul>
-            </li>
+            <li>Be implementable across all scales of organization that author digital interfaces, from individuals to global corporations. (Pre-conditions and exceptions cannot reference organization type, so do not directly help.)</li>
             <li>Have evidence of how the issue impacts people with disabilities. This can be from research or logic (e.g. People with X disability need to use assistive tech, and this content doesn't work with assistive tech unless…)</li>
             <li>Avoid capturing instances of content that do not impact people with disabilities.</li>
         </ul>
@@ -615,7 +612,7 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
             <dt><dfn data-lt="conform">conformance</dfn></dt>
             <dd><p>satisfying all the requirements of the guidelines</p>
                 <div class="note">
-                    Conformance is an important part of following
+                    <p>Conformance is an important part of following
                         the guidelines even when not making a formal Conformance Claim.</p>
                     <p>See <a href="#conformance-models">Conformance Approach</a>.</p>
                 </div>
