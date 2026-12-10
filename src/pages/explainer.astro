@@ -210,10 +210,10 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
 
         <h3>Requirements and Methods</h3>
         <p>Each Guideline contains multiple Requirements:</p>
-        <ul><li>Core Requirements will be required to meet conformance.  This set of requirements will cover a similar, but not identical, set of needs as WCAG 2.2 Level AA. </li>
-            <li>Supplemental Requirements will not be required to meet conformance, but testers or policymakers will be able to select 
-                which supplemental requirements to meet.</li>
-        </li></ul>
+        <ul>
+            <li>Core Requirements will be required to meet conformance.  This set of requirements will cover a similar, but not identical, set of needs as WCAG 2.2 Level AA. </li>
+            <li>Supplemental Requirements will not be required to meet conformance, but testers or policymakers will be able to select which supplemental requirements to meet.</li>
+        </ul>
          <p>Requirements reduce or eliminate barriers that people with disabilities experience. Requirements are designed for use 
             by developers, testers, and other technical specialists.</p>
         <p>Requirements are normative.</p>
@@ -415,7 +415,7 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
 
         <p>The AG Working Group is exploring a model that keeps the conformance approach simple, but provides much more informative advice about testing, reporting, and using WCAG 3 in policy or regulations.</p>
 
-        <p>Conformance will mean meeting all of the Core Requirements, but that is just the start. There will also be reporting tiers above and below the conformance level. On the way to conformance there are sets of requirements you can meet to show progress. These are "Avoid physical harm" and "Foundational access". Above the conformance level there will be WCAG 3 "Bronze", "Silver" and "Gold" reporting tiers which demonstrate improved accessibility. These tiers build on conformance to include accessibility assertions and recommended practices.</p>
+        <p>Conformance will mean meeting all of the Core Requirements, but that is just the start. There will also be <strong>reporting tiers</strong> above and below conformance. On the way to conformance there is a set of requirements you can meet to show progress, "Avoid harm". Above the conformance level there will be WCAG 3 "Bronze", "Silver" and "Gold" reporting tiers which demonstrate improved accessibility. These tiers build on conformance to include accessibility assertions and recommended practices.</p>
 
         <p>Using reporting tiers instead of conformance levels allows for two improvements:</p>
         <ol>
@@ -425,29 +425,69 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
 
         <p>Each core requirement will have a tag that relates to levels you can progress through to meet conformance. Those tags are:</p>
         <ul>
-            <li><strong>Physical harm</strong> - not meeting the requirement can cause someone with a disability immediate physical harm.</li>
-            <li><strong>Risk</strong> - not meeting the requirement unreasonably increases financial, medical, legal, privacy, or security risk for someone with a disability.</li>
+            <li><strong>Risk or Physical harm</strong> - not meeting the requirement unreasonably increases risk or physical harm to someone with a disability. Examples of risk: financial, medical, legal, privacy, or security risk. Examples of physical harm: immediate injury, damage, pain, or impairment.</li>
             <li><strong>Barrier</strong> - not meeting the requirement can prevent someone with a disability from proceeding. Some of this might be due to necessary AT support and some might be native to the design.</li>
-            <li><strong>Friction</strong> - not meeting the requirement can hinder someone with a disability. When multiple failures occur, they can prevent someone with a disability from proceeding.</li>
         </ul>
 
-        <p>To get to the "Avoid physical harm" tier you would need to meet all the core requirements tagged with "Physical harm" and "Risk".  To get to the "Foundational Access" tier, you would need to meet the core requirements for the Avoid physical harm tier and those marked "Barrier."</p>
+        <p>To get to the "Avoid physical harm" tier you would need to meet all the core requirements tagged with "Physical harm" and "Risk". Also meeting the "Barrier" requirements means you are conformant with WCAG 3 which, if you are using the (optional) reporting tiers, we call the "conformance tier".</p>
 
-            
-       <p>The tiers above conformance will be defined and met using supplemental requirements and assertions. Meeting a certain number or percentage of the supplemental requirements and assertions enables you to claim that tier.</p>
+        <h3>Criteria for Core Requirements</h3>
+
+        <p>Core requirements are widely applicable and scoped to issues that affect people with disabilities.</p>
+
+        <p>Each core requirement must:</p>
+
+        <ul>
+            <li>Address a situation where a user with a disability will be disproportionately disadvantaged (as compared to a user without a disability);</li>
+            <li>Be testable through an automated process or by a manual process conducted by an individual evaluator, and any tools required to test it must be available prior to Candidate Recommendation stage;</li>
+            <li>Provide consistent results from different testers. This can be assessed through automatability, examples, or broad agreement from experienced testers.</li>
+            <li>Describe the specific condition(s) to meet the requirement, but not be specific about the solution.</li>
+            <li>Be categorized as Physical Harm, Risk, or Barrier.</li>
+            <li>Be applicable to content across all digital interfaces.
+                <ul>
+                    <li>Preconditions or exceptions can be used to narrow the scope of requirement to only the content that includes the issue. For example, a captions provision could apply only to "video and audio content", and have an exception for "when the video has no spoken dialogue".</li>
+                </ul>
+            </li>
+            <li>Be implementable across all scales of organization that author digital interfaces, from individuals to global corporations. (Pre-conditions and exceptions cannot reference organization type, so do not directly help.)</li>
+            <li>Have evidence of how the issue impacts people with disabilities. This can be from research or logic (e.g. People with X disability need to use assistive tech, and this content doesn't work with assistive tech unless…)</li>
+            <li>Avoid capturing instances of content that do not impact people with disabilities.</li>
+            <li>Avoids interfering with the essential nature and purpose of the content.</li>
+        </ul>
+
+        <p>Each core requirement should:</p>
+        
+        <ul>
+            <li>Avoid negatively impacting another disability group (directly or because content is withdrawn because of the difficulty of meeting the requirement). Ideally through customization or relying on assistive technology.</li>
+            <li>Be consistent across requirements with similar aims (e.g. If information is required for captions then it should also be required for audio description, if applicable.)</li>
+            <li>Overlap as little as possible. </li>
+        </ul>
+
+        <p>Requirements which cannot achieve these criteria can be considered for a supplemental requirement or recommended practice. Recommended practices and assertions are valuable ways to improve accessibility but they follow a different approach than these criteria for requirements.</p>
+
+        <h3>Tiers above conformance</h3>
+
+        <p>The tiers above conformance will be defined and met using supplemental requirements and assertions. Meeting a certain number or percentage of the supplemental requirements and assertions enables that tier to be claimed.</p>
+
+        <p>Supplemental requirements are still requirements and inherit the “criteria for requirements” of core, except:</p>
+        <ul>
+            <li>Be categorized as “enhanced” (if it builds on a core requirement), or “friction”.</li>
+            <li>The applicability can be “most” interfaces and scales of organization.</li>
+            <li>Avoid capturing instances of content that do not impact people with disabilities. Some known instances could be allowed if the overall effect is usually beneficial.</li>
+        </ul>
+        <p>As supplemental requirements are not within conformance, there can be more flexibility on the “should” items as it impacts tiers and scoring rather than conformance.</p>
 
 
         <h3>Alternative approach - Scoring</h3>
         <p class="ednote">AGWG is considering an alternative approach to tagging core requirements, which is a percentage score. This section is an alternative to the section above and is not included in the WCAG 3 draft. We invite comments on whether you think this would be a better approach to conformance.</p>
 
-        <p>Products or other defined conformance scopes may not fully conform to all requirements, or they may exceed conformance requirements. This section on “Progress toward and beyond conformance” provides measures to allow comparison of products and to assist in tracking progress towards and beyond conformance. This section presents a method to report on progress, not whether something conforms.</p>
+        <p>Products or other scopes of content may not fully conform to all requirements, or they may exceed conformance requirements. This section on “Progress toward and beyond conformance” provides measures to allow comparison of products and to assist in tracking progress towards and beyond conformance. This section presents a method to report on progress, not whether something conforms.</p>
 
         <h4>Progress towards conformance</h4>
         <p>The “progress towards conformance score” (score) shows how close the content within scope is to meeting conformance. When evaluating a specified conformance scope (e.g. number of pages and/or paths) each requirement that is met counts towards the score.</p>
 
         <p>Core requirements and assertions will be tagged by type. These types do not affect conformance but rather allow for weighting some provisions as they contribute to the score.</p>
 
-        <h5>Core Requirement Tags</h5>
+        <h5>Requirement Tags</h5>
         <ul>
             <li><strong>Physical Harm</strong> - not meeting the requirement can cause someone with a disability immediate physical harm.</li>
             <li><strong>Risk</strong> - not meeting the requirement unreasonably increases financial, medical, legal, privacy, or security risk for someone with a disability.</li>
@@ -455,7 +495,7 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
             <li><strong>Friction</strong> not meeting the requirement can hinder someone with a disability. When multiple failures occur, they can prevent someone with a disability from proceeding.</li>
         </ul>
         <h5>Scoring</h5>
-        <p>Within the specific conformance scope, the score is calculated as follows:</p>
+        <p>Within the specific scope of content, the score is calculated as follows:</p>
         <ul>
             <li>Assign a weighting to each provision met based on its requirement tag:
                 <ul>
@@ -467,6 +507,7 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
             <li>Calculate the score as the percentage of the weighted provisions that are met out of the total possible weighted score.</li>
         </ul>
         <p>The resulting score could then be used to measure and report progress towards conformance.</p>
+        
         <h5>Scoring beyond conformance</h5>
         <p>When conformance is achieved, counting the supplemental requirements and assertions met then provides a progress beyond conformance score, leading to WCAG 3 awards:</p>
         <ul>
@@ -573,7 +614,7 @@ import ExplainerRespec from "@/components/respec/ExplainerRespec.astro";
             <dt><dfn data-lt="conform">conformance</dfn></dt>
             <dd><p>satisfying all the requirements of the guidelines</p>
                 <div class="note">
-                    Conformance is an important part of following
+                    <p>Conformance is an important part of following
                         the guidelines even when not making a formal Conformance Claim.</p>
                     <p>See <a href="#conformance-models">Conformance Approach</a>.</p>
                 </div>
