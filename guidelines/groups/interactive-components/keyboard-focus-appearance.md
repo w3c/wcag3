@@ -4,6 +4,7 @@ children:
   - focus-indicator-contrast-sufficient
   - focus-indicator-size-sufficient
   - focus-indicator-style-guide
+  - keyboard-focus-visible
 status: developing
 ---
 
