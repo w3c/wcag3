@@ -8,4 +8,4 @@ For each interactive element that can receive keyboard focus:
 
 <b>Expected results</b>
 
-#1 is true.
+- #1 is true.
