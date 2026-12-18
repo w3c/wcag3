@@ -180,9 +180,11 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				<ul>
 					<li>content is detectable by user agents and assistive technologies (AT),</li>
 					<li>content can be conveyed to multiple senses and can be operated by multiple input methods,</li>
-					<li>content does not cause direct and immediate physical harm, and</li>
-					<li>necessary support is available, such as captions, text alternatives, and expanded forms of abbreviations.</li>
+					<li>content does not cause direct and immediate physical harm,</li>
+					<li>necessary support is available, such as captions, text alternatives, and expanded forms of abbreviations, and</li>
+					<li>tasks are not blocked.</li>
 				</ul>
+				<p>The “tasks are not blocked” item is a generalized assessment of the issue's impact. In practice, the impact can vary between instances, and the number of instances can also vary the impact on the user.</p>
 
 				<p><b>Supplemental requirements</b> &mdash; requirements that build on the core set, not required for conformance. These include:</p>
 				<ul>
@@ -208,7 +210,8 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<p>This update to WCAG 3 moves the concept of leveling from conformance to reporting. To keep this clear, we refer to "reporting tiers" to distinguish them from previous "conformance levels". Approaches to reporting progress towards conformance and achievements beyond conformance are explored in Section 4.</p>
 				</div>
 
-				<p>For a specified <a>conformance scope</a> to conform to WCAG 3, all core requirements MUST be satisfied.</p>
+				<p>For <a href="dfn-content">content</a> to conform to WCAG 3, all core requirements MUST be satisfied.</p>
+				<p>There are other provisions included in WCAG 3, but it is the "core requirements" that must be met to conform. The categories for core requirements and the other provisions can be (optionally) used in <a href="progress-towards-and-beyond-conformance">Reporting</a>.</p>
 
 				<h4>Accessibility supported</h4>
 
@@ -259,44 +262,48 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 		<section id="progress-towards-and-beyond-conformance" class="informative" data-status="exploratory">
 			<h2>Reporting</h2>
 			<div class="ednote">
-				<p>In parallel with WCAG 3, the working group will be writing informative guidance on testing and reporting. Part of this documentation is “Progress towards and beyond conformance.” This section uses tags for requirements and assertions to break the provisions into reporting tiers which can be used as steps towards conformance and then beyond conformance. Progress could also be reported as counts or percentages between each tier based on the tags. In separate documents, AG will suggest ways in which policymakers could use these tiers in regulation to encourage conformance and accessibility beyond conformance. We will also recommend ways organizations could use the tiers when comparing and purchasing products. For example, assertions included in tiers beyond conformance could be completed in order to claim a Silver achievement in WCAG. The working group might recommend regulators require organizations of a certain size complete the Silver tier in order to comply with accessibility regulation.</p>
+				<p>In parallel with WCAG 3, the working group will be writing informative guidance on testing and reporting. Part of this documentation is “Progress towards and beyond conformance.” This section uses categories for requirements and assertions to break the provisions into reporting tiers which can be used as steps towards conformance and then beyond conformance. Progress could also be reported as counts or percentages between each tier based on the categories. In separate documents, AG will suggest ways in which policymakers could use these tiers in regulation to encourage conformance and accessibility beyond conformance. We will also recommend ways organizations could use the tiers when comparing and purchasing products. For example, assertions included in tiers beyond conformance could be completed in order to claim a Silver achievement in WCAG. The working group might recommend regulators require organizations of a certain size complete the Silver tier in order to comply with accessibility regulation.</p>
 			</div>
-			<p>Products or other defined conformance scopes may not fully conform to all requirements for conformance or may exceed conformance requirements. This section presents reporting tiers, not conformance tiers. The third reporting tier equates with conformance to WCAG 3.</p>
+			<p>Products or other scopes of content may not fully conform to all requirements for conformance or may exceed conformance requirements. This section presents <strong>reporting tiers</strong>, not conformance. Tiers can be used to track and show progress or additional granularity for what the content acheives. The second reporting tier aligns with conformance to WCAG 3.</p>
+
 			<section id="reporting-tiers">
 				<h3>Reporting tiers</h3>
 				<div class="ednote">
 					<p>The AG Working Group continues to discuss ways to show progress and is exploring tiers. An <a href="https://www.w3.org/TR/wcag-3.0-explainer/#alternative-approach-scoring">alternative proposal</a> explores using scoring to show progress toward conformance and then awards of Bronze, Silver and Gold after conformance. We invite public comment on which of these approaches shows the most promise or if a different approach is needed.</p>
 				</div>
-				<p>Core requirements and assertions will be tagged by type. These types do not affect conformance but rather allow for reporting on tiers that lead up to and then beyond conformance.</p>
+				<p>Core requirements and assertions will be categorized by type. These types do not affect conformance but rather allow for reporting on tiers that lead up to and then beyond conformance.  The categories are based on typical impact, but the severity of impact for any particular instance can vary depending on the context.</p>
 				<div class="ednote">
-					<p>The severity of a failure is determined based on the specific circumstances of the failure along with the nature of the requirement itself. The same requirement might therefore result in failures with different severity. Factors that may affect severity include, but are not limited to, the role of the affected element within a page or process, the number of instances, the context, and the nature and importance of the content. Tags are assigned based on the maximum potential severity of the failure.</p>
+					<p>The severity of a failure is determined based on the specific circumstances of the failure along with the nature of the requirement itself. The same requirement might therefore result in failures with different severity. Factors that may affect severity include, but are not limited to, the role of the affected element within a page or process, the number of instances, the context, and the nature and importance of the content.</p>
 					<p>The AG Working Group is exploring including additional details on reporting using modified severity based on how and where a failure occurs. For example, the impact of missing alternative text is more severe when the image is acting as an interactive element than it is when it is on a static image that is outside the purpose of the page.</p>
 				</div>
-				<h4>Core requirement tags</h4>
-				<p>All core requirements MUST be met to conform to WCAG 3.</p>
+				<h4>Core requirement categories</h4>
+				<p>Each core requirement is categorized with one of the following terms. These categories are used to create the reporting tiers.</p>
 				<ul>
-					<li><b>Physical Harm</b> &mdash; not meeting the requirement can cause someone with a disability immediate physical harm.</li>
-					<li><b>Risk</b> &mdash; not meeting the requirement unreasonably increases financial, medical, legal, privacy, or security risk for someone with a disability.</li>
+					<li><b>Physical Harm</b> &mdash; not meeting the requirement can result in users experiencing triggers of physical harm, such as seizures, nausea, headaches, or vertigo.</li>
+					<li><b>Risk</b> &mdash; not meeting the requirement disproportionately increases financial, medical, legal, privacy, or security risk for someone with a disability, or risks making a user's disability information public.</li>
 					<li><b>Barrier</b> &mdash; not meeting the requirement can prevent someone with a disability from proceeding. Some might be due to necessary AT support and some might be native to the design.</li>
-					<li><b>Friction</b> &mdash; not meeting the requirement can hinder someone with a disability. When multiple failures occur, they can prevent someone with a disability from proceeding.</li>
 				</ul>
 				<div class="ednote">
 					<p>The AGWG will consider one or more definitions for harm, and types of harm.</p>
 				</div>
+
 				<h4>Supplemental requirements</h4>
-				<p>Supplemental requirements are not required to conform but are used to show additional achievements in accessibility and allow comparison between products.</p>
+
+				<p>Supplemental requirements are used to show additional achievements in accessibility and allow comparison between products. Meeting the requirements improves the user experience for someone with a disability.</p>
+
+				<p>There are two categories of supplemental requirement:</p>
 				<ul>
-					<li><b>Supplemental requirements</b> &mdash; meeting the requirements improves the user experience for someone with a disability. Not meeting the requirements may make the user experience more tedious, potentially leading to more significant difficulties due to the cumulative nature of many smaller issues.</li>
+					<li><b>Friction</b> &mdash; Meeting these requirements improves the experience for people with disabilities. Not meeting them may make tasks more difficult or time-consuming, especially when multiple small barriers add up.</li>
+					<li><b>Enhanced</b> &mdash; These are stronger versions of core requirements. They provide greater accessibility by meeting a higher level of support or by having fewer exceptions.</li>
 				</ul>
-				<h4>Assertion tags</h4>
-				<p>Assertions are not required to conform but are used to show procedural commitments to accessibility and improve comparison between products.</p>
-				<div class="ednote">
-					<p>The AGWG has not yet decided whether assertions can be required for conformance.</p>
-				</div>
+
+				<h4>Assertions</h4>
+				<p>Assertions are used to show procedural commitments to accessibility and improve comparison between products.</p>
 				<ul>
-					<li><b>Content</b> &mdash; these assertions focus on the content and include processes that determine whether the content is accessible. For example, plain language reviews, usability testing, AT testing, or style guides.</li>
+					<li><b>Content</b> &mdash; these assertions focus on the content and include processes that are known to improve the accessibility of the content. For example, plain language reviews, usability testing, AT testing, or style guides.</li>
 					<li><b>Organization</b> &mdash; these assertions focus on the organization and include processes that help organizations create accessible content such as training staff in accessibility or providing public accessibility statements.</li>
 				</ul>
+
 				<h4>Tiers of reporting</h4>
 				<p>The following table identifies the WCAG 3 reporting tiers. Each tier is cumulative, building on and including all requirements from the tiers before it.</p>
 				<table>
@@ -308,32 +315,28 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					</thead>
 					<tbody>
 						<tr>
-							<td>1 &mdash; Avoid physical harm</td>
-							<td>Physical harm and risk requirements are met</td>
+							<td>1 &mdash; Avoid harm</td>
+							<td>Risk and physical harm requirements are met</td>
 						</tr>
 						<tr>
-							<td>2 &mdash; Foundational access</td>
-							<td>&hellip;plus barrier requirements</td>
+							<td>2 &mdash; Conformance</td>
+							<td>&hellip;plus barrier requirements (all core requirements are met)</td>
 						</tr>
 						<tr>
-							<td>3 &mdash; Conformance</td>
-							<td>&hellip;plus friction requirements (all core requirements are met)</td>
-						</tr>
-						<tr>
-							<td>4 &mdash; Bronze</td>
+							<td>3 &mdash; Bronze</td>
 							<td>&hellip;plus [TBD number of] supplemental requirements and assertions about content</td>
 						</tr>
 						<tr>
-							<td>5 &mdash; Silver</td>
+							<td>4 &mdash; Silver</td>
 							<td>&hellip;plus [TBD greater number of] supplemental requirements and assertions about content</td>
 						</tr>
 						<tr>
-							<td>6 &mdash; Gold</td>
+							<td>5 &mdash; Gold</td>
 							<td>&hellip;plus [TBD number of] the assertions about the organization</td>
 						</tr>
 					</tbody>
 				</table>
-				<p class="ednote">As a standard, WCAG declares conformance when the core requirements are met. Policymakers have more flexibility in requiring additional tiers in certain situations in order to comply with regulation. Additional information and suggestions on how best to use progress toward conformance will be available in informative documents on testing and reporting as well as recommendations to regulators.</p>
+				<p class="ednote">As a standard, WCAG declares conformance when the core requirements are met. Policymakers have more flexibility in requiring additional provisions (in higher reporting tiers) in certain situations in order to comply with regulation. Additional information and suggestions on how best to use progress towardd and beyond conformance will be available in informative documents on testing and reporting as well as recommendations to regulators.</p>
 			</section>
 			<section id="function-performance-statements">
 				<h3>Functional performance statements (expanded)</h3>
@@ -348,7 +351,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					<li><b>Use with limited hearing</b> &mdash; relating to hearing and cognitive processing of auditory information.</li>
 					<li><b>Use with very limited or no vision</b> &mdash; relating to sight and cognitive processing of visual information.</li>
 					<li><b>Use with limited vision</b> &mdash; relating to sight and cognitive processing of visual information.</li>
-					<li><b>Use without perception of color</b> &mdash; relating to color perception, including perception of certain colors or all colors.</li>
+					<li><b>Use with altered perception of color</b> &mdash; relating to color perception, including perception of certain colors or all colors.</li>
 					<li><b>Use with very limited or no vocal capability/speech</b> &mdash; relating to voice, including stuttering, volume, or articulation.</li>
 					<li><b>Use with limited vocal capability/speech</b> &mdash; relating to voice, including stuttering, volume or articulation.</li>
 					<li><b>Use with very limited or no manipulation or strength</b> &mdash; relating to grip, fine motor control, multidimensional body movement, range of motion, or involuntary movements.</li>
