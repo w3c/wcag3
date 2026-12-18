@@ -255,6 +255,10 @@ export const generateInformativeRelatedGetStaticPaths =
       },
     }));
 
+/** Returns the specified collection with entries sorted by title for stable output. */
+export const getSortedRelatedCollection = async (name: InformativeRelatedCollection) =>
+  sortBy(await getCollection(name), (entry) => entry.data.title);
+
 /**
  * Object hash mapping provision slugs to arrays of IDs for each informative relation type
  * (e.g. actRules, recommendedPractices, methods).
@@ -267,7 +271,7 @@ export const informativeProvisionSlugRelationMap: Record<
 > = {};
 for (const key of Object.keys(informativeRelatedTypes)) {
   const type = key as InformativeRelatedCollection;
-  for (const entry of await getCollection(type)) {
+  for (const entry of await getSortedRelatedCollection(type)) {
     for (const provision of entry.data.provisions) {
       if (provision in informativeProvisionSlugRelationMap) {
         if (informativeProvisionSlugRelationMap[provision][type])
