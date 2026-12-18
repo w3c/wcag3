@@ -1,5 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry, type CollectionKey } from "astro:content";
 import capitalize from "lodash/capitalize";
+import upperCase from "lodash/upperCase";
 import difference from "lodash/difference";
 
 import { convertIdToTitle, type IdToTitleOptions } from "./common";
@@ -156,7 +157,7 @@ export const computeProvisionTypeLabel = (entry: CollectionEntry<"provisions">) 
   var provisionType = entry.data.type;
   if (!provisionType) return "Requirement";
   if (provisionType === "foundational" || provisionType === "supplemental")
-    return `${capitalize(provisionType.replace(/^foundational$/, "core"))} requirement`;
+    return `${upperCase(provisionType.replace(/^foundational$/, "must").replace(/^supplemental$/, "should"))}`;
   return capitalize(provisionType);
 };
 

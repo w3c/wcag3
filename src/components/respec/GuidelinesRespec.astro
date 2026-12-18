@@ -140,22 +140,24 @@ import GuidelinesRespecDev from "./GuidelinesRespecDev.astro";
       hgroup.className = wrapper.className;
       while (wrapper.firstChild) hgroup.appendChild(wrapper.firstChild);
 
-      // Add the requirement type after the heading
-      const typeEl = document.createElement("p");
-      typeEl.id = heading.id + "-type";
-      typeEl.classList.add("requirement-type");
-      typeEl.textContent = requirementEl.getAttribute(attributeName);
-      hgroup.appendChild(typeEl);
 
       // Complete the .header-wrapper replacement
       wrapper.replaceWith(hgroup);
 
-      // Incorporate the provision type into the heading accName
-      heading.setAttribute("aria-labelledby", heading.id + " " + typeEl.id);
-
       // Set the provision status as the link’s accDesc
       const link = heading.querySelector("a");
       if (link) {
+        // Add the requirement type after the heading
+        const typeEl = document.createElement("span");
+        typeEl.id = heading.id + "-type";
+        typeEl.classList.add("requirement-type");
+        typeEl.classList.add(requirementEl.getAttribute(attributeName).toLowerCase());
+        typeEl.textContent = requirementEl.getAttribute(attributeName);
+        link.insertAdjacentElement('afterend', typeEl);
+
+        // Incorporate the provision type into the heading accName
+        heading.setAttribute("aria-labelledby", heading.id + " " + typeEl.id);
+
         const describedby = [];
         const statusMarker = heading.querySelector(".status-marker");
         if (statusMarker) {
