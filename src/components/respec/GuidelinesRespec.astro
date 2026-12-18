@@ -112,6 +112,19 @@ import GuidelinesRespecDev from "./GuidelinesRespecDev.astro";
     });
   }
 
+  function simplifyGlossaryHeadings() {
+    document.querySelectorAll(".glossary-term h3").forEach(function (headingEl) {
+      // The WCAG 3 glossary is built using headings rather than a description list.
+      // ReSpec alters headings by adding an id attribute, a .self-link, and
+      // a parent .header-wrapper element. Undo all that.
+      headingEl.removeAttribute("id");
+      const wrapperEl = headingEl.closest(".header-wrapper");
+      const selfLink = wrapperEl?.querySelector(":scope > a.self-link");
+      if (selfLink) selfLink.remove();
+      if (wrapperEl) wrapperEl.replaceWith(headingEl);
+    });
+  }
+
   function addEmptyGuidelineEdNote() {
     const sectionSelector =
       "section" + (new URLSearchParams(location.search).get("skip") ? ":not([data-skip])" : "");
@@ -237,7 +250,8 @@ import GuidelinesRespecDev from "./GuidelinesRespecDev.astro";
     });
   }
 
-  const findParentSectionOrDefinition = (el) => el.closest("dd") || el.closest("section");
+  const findParentSectionOrDefinition = (el) =>
+    el.closest(".glossary-term") || el.closest("dd") || el.closest("section");
 
   /** Numbers notes when there are multiple in one section. */
   function numberNotes() {
@@ -605,6 +619,7 @@ import GuidelinesRespecDev from "./GuidelinesRespecDev.astro";
       // Status markers are added after overriding permalink labels,
       // as they affect heading text
       addStatusMarkers,
+      simplifyGlossaryHeadings,
       numberNotes,
       renumberExamples,
       removeImgSize,

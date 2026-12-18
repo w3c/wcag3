@@ -12,7 +12,7 @@ const { status, synonyms, unusedDefinition } = termEntry.data;
 const { Content } = await render(termEntry);
 ---
 
-<dt data-status={status}>
-  <dfn data-lt={synonyms ? synonyms.join("|") : undefined}  class={unusedDefinition ? "lint-ignore" : undefined}>{computeTermTitle(termEntry)}</dfn>
-</dt>
-<dd><Content /></dd>
+<section class="glossary-term notoc" data-status={status}>
+  <h3><dfn data-lt={synonyms ? synonyms.join("|") : undefined}  class={unusedDefinition ? "lint-ignore" : undefined}>{computeTermTitle(termEntry)}</dfn></h3>
+  <div class="glossary-term--content"><Content /></div>
+</section>
